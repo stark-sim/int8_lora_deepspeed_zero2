@@ -17,9 +17,9 @@ MASTER_PORT="${MASTER_PORT:-29500}"
 # 环境变量
 export CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0,1}"
 
-# 代理配置 (可选，根据需要修改或注释)
-export http_proxy="${http_proxy:-}"
-export https_proxy="${https_proxy:-}"
+# 代理配置
+export http_proxy="${http_proxy:-http://100.64.0.93:7890}"
+export https_proxy="${https_proxy:-http://100.64.0.93:7890}"
 
 # 禁用 conda
 conda deactivate 2>/dev/null || true
@@ -28,11 +28,11 @@ unset CONDA_PREFIX CONDA_DEFAULT_ENV CONDA_EXE CONDA_PYTHON_EXE CONDA_SHLVL
 # 虚拟环境路径
 VENV_PATH="${VENV_PATH:-$PROJECT_DIR/.venv}"
 
-# 缓存目录 - 全部放在项目内部
-export HF_HOME="$PROJECT_DIR/.cache/huggingface"
-export HF_DATASETS_CACHE="$PROJECT_DIR/.cache/huggingface/datasets"
-export TRANSFORMERS_CACHE="$PROJECT_DIR/.cache/huggingface/transformers"
-export TORCH_EXTENSIONS_DIR="$PROJECT_DIR/.cache/torch_extensions"
+# 缓存目录 - 放在用户目录下以共用资源
+export HF_HOME="$HOME/.cache/huggingface"
+export HF_DATASETS_CACHE="$HOME/.cache/huggingface/datasets"
+export TRANSFORMERS_CACHE="$HOME/.cache/huggingface/transformers"
+export TORCH_EXTENSIONS_DIR="$HOME/.cache/torch_extensions"
 mkdir -p "$HF_HOME" "$HF_DATASETS_CACHE" "$TRANSFORMERS_CACHE" "$TORCH_EXTENSIONS_DIR"
 
 # 输出目录
