@@ -1,0 +1,31 @@
+[project]
+name = "int8-lora-deepspeed"
+version = "0.1.0"
+description = "INT8 量化 + LoRA + DeepSpeed ZeRO-2 高功率训练方案"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # 核心训练框架
+    "torch>=2.1.0",
+    "transformers>=4.36.0",
+    "datasets>=2.16.0",
+    # LoRA 参数高效微调
+    "peft>=0.7.0",
+    # DeepSpeed
+    "deepspeed>=0.12.0",
+    # 量化
+    "bitsandbytes>=0.41.0",
+    # 其他
+    "sentencepiece>=0.1.99",
+    "protobuf>=4.25.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.1.0",
+    "pytest>=7.4.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
